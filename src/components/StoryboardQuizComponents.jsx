@@ -13,9 +13,16 @@ export function QuizMultipleChoice({
   correctAnswer,
   explanation,
   scenario = null,
+  onQuizResult,
 }) {
   const [selectedKey, setSelectedKey] = useState(null);
   const [isAnswered, setIsAnswered] = useState(false);
+
+  const handleReset = () => {
+    playClickSound();
+    setSelectedKey(null);
+    setIsAnswered(false);
+  };
 
   const handleSelect = (key) => {
     if (isAnswered) return;
@@ -26,15 +33,13 @@ export function QuizMultipleChoice({
     if (key === correctAnswer) {
       playSuccessSound();
       confetti({ particleCount: 50, spread: 60 });
+      onQuizResult?.({ success: true, score: 100, resetCallback: handleReset });
     } else {
       playErrorSound();
+      setTimeout(() => {
+        onQuizResult?.({ success: false, score: 0, resetCallback: handleReset });
+      }, 750);
     }
-  };
-
-  const handleReset = () => {
-    playClickSound();
-    setSelectedKey(null);
-    setIsAnswered(false);
   };
 
   return (
@@ -123,10 +128,17 @@ export function QuizMultipleChoice({
 // -------------------------------------------------------------
 // 2. Matching Quiz Component (Hal 10)
 // -------------------------------------------------------------
-export function QuizMatching({ title, instruction, pairs, categories }) {
+export function QuizMatching({ title, instruction, pairs, categories, onQuizResult }) {
   const [matches, setMatches] = useState({});
   const [selectedActionIdx, setSelectedActionIdx] = useState(null);
   const [isSubmitted, setIsSubmitted] = useState(false);
+
+  const handleReset = () => {
+    playClickSound();
+    setMatches({});
+    setSelectedActionIdx(null);
+    setIsSubmitted(false);
+  };
 
   const handleSelectAction = (idx) => {
     if (isSubmitted) return;
@@ -144,24 +156,24 @@ export function QuizMatching({ title, instruction, pairs, categories }) {
   const handleCheck = () => {
     playClickSound();
     setIsSubmitted(true);
-    let allCorrect = true;
+    let correctCount = 0;
     pairs.forEach((p, idx) => {
-      if (matches[idx] !== p.category) allCorrect = false;
+      if (matches[idx] === p.category) correctCount += 1;
     });
+
+    const allCorrect = correctCount === pairs.length;
+    const scoreVal = Math.round((correctCount / pairs.length) * 100);
 
     if (allCorrect) {
       playSuccessSound();
       confetti({ particleCount: 60, spread: 70 });
+      onQuizResult?.({ success: true, score: 100, resetCallback: handleReset });
     } else {
       playErrorSound();
+      setTimeout(() => {
+        onQuizResult?.({ success: false, score: scoreVal, resetCallback: handleReset });
+      }, 750);
     }
-  };
-
-  const handleReset = () => {
-    playClickSound();
-    setMatches({});
-    setSelectedActionIdx(null);
-    setIsSubmitted(false);
   };
 
   const isComplete = Object.keys(matches).length === pairs.length;
@@ -275,9 +287,15 @@ export function QuizMatching({ title, instruction, pairs, categories }) {
 // -------------------------------------------------------------
 // 3. Categorize Quiz Component (Hal 15: Internal vs Eksternal)
 // -------------------------------------------------------------
-export function QuizCategorize({ title, instruction, items }) {
+export function QuizCategorize({ title, instruction, items, onQuizResult }) {
   const [answers, setAnswers] = useState({});
   const [isSubmitted, setIsSubmitted] = useState(false);
+
+  const handleReset = () => {
+    playClickSound();
+    setAnswers({});
+    setIsSubmitted(false);
+  };
 
   const handlePick = (idx, cat) => {
     if (isSubmitted) return;
@@ -288,23 +306,24 @@ export function QuizCategorize({ title, instruction, items }) {
   const handleCheck = () => {
     playClickSound();
     setIsSubmitted(true);
-    let allRight = true;
+    let correctCount = 0;
     items.forEach((item, idx) => {
-      if (answers[idx] !== item.category) allRight = false;
+      if (answers[idx] === item.category) correctCount += 1;
     });
+
+    const allRight = correctCount === items.length;
+    const scoreVal = Math.round((correctCount / items.length) * 100);
 
     if (allRight) {
       playSuccessSound();
       confetti({ particleCount: 60, spread: 70 });
+      onQuizResult?.({ success: true, score: 100, resetCallback: handleReset });
     } else {
       playErrorSound();
+      setTimeout(() => {
+        onQuizResult?.({ success: false, score: scoreVal, resetCallback: handleReset });
+      }, 750);
     }
-  };
-
-  const handleReset = () => {
-    playClickSound();
-    setAnswers({});
-    setIsSubmitted(false);
   };
 
   const isComplete = Object.keys(answers).length === items.length;
@@ -402,12 +421,19 @@ export function QuizCategorize({ title, instruction, items }) {
 }
 
 // -------------------------------------------------------------
-// 4. True/False 5 Questions Self-Evaluation (Hal 29)
+// 4. True/False Questions Self-Evaluation (Hal 29 - 8 Pernyataan)
 // -------------------------------------------------------------
-export function QuizTrueFalseFive({ title, questions, bubblePrompt }) {
+export function QuizTrueFalseFive({ title, questions, bubblePrompt, onQuizResult }) {
   const [answers, setAnswers] = useState({});
   const [isSubmitted, setIsSubmitted] = useState(false);
   const [score, setScore] = useState(0);
+
+  const handleReset = () => {
+    playClickSound();
+    setAnswers({});
+    setIsSubmitted(false);
+    setScore(0);
+  };
 
   const handleSelect = (qId, val) => {
     if (isSubmitted) return;
@@ -422,48 +448,47 @@ export function QuizTrueFalseFive({ title, questions, bubblePrompt }) {
       if (answers[q.id] === q.answer) correctCount += 1;
     });
 
-    const calculated = correctCount * 20; // 5 questions -> 100 max
+    const calculated = Math.round((correctCount / questions.length) * 100);
     setScore(calculated);
     setIsSubmitted(true);
 
     if (calculated >= 80) {
       playFanfareSound();
       confetti({ particleCount: 80, spread: 80 });
+      onQuizResult?.({ success: true, score: calculated, resetCallback: handleReset });
     } else {
       playSuccessSound();
+      setTimeout(() => {
+        onQuizResult?.({ success: false, score: calculated, resetCallback: handleReset });
+      }, 850);
     }
-  };
-
-  const handleReset = () => {
-    playClickSound();
-    setAnswers({});
-    setIsSubmitted(false);
-    setScore(0);
   };
 
   const answeredCount = Object.keys(answers).length;
 
   return (
-    <div className="bg-white rounded-2xl p-3.5 sm:p-5 border-2 border-slate-800 shadow-md space-y-3 select-none">
+    <div className="bg-white rounded-2xl p-3 sm:p-4 border-2 border-slate-800 shadow-md space-y-2.5 select-none">
       <div className="flex items-center justify-between pb-2 border-b border-slate-200">
         <div>
           <span className="text-[10px] sm:text-xs font-black uppercase text-purple-700 bg-purple-100 px-2.5 py-0.5 rounded-full border border-purple-300">
             {title}
           </span>
-          <h3 className="text-sm sm:text-base font-black text-slate-900 mt-1">
+          <h3 className="text-xs sm:text-sm font-black text-slate-900 mt-0.5">
             Uji Sikap & Pemahaman Bullying
           </h3>
         </div>
 
         {isSubmitted && (
           <div className="text-right">
-            <span className="text-[10px] text-slate-400 uppercase font-bold block">Skor Kamu</span>
-            <span className="text-lg sm:text-xl font-black text-emerald-600">{score} / 100</span>
+            <span className="text-[9px] text-slate-400 uppercase font-bold block">Skor Akhir</span>
+            <span className={`text-base sm:text-lg font-black ${score >= 80 ? 'text-emerald-600' : 'text-amber-600'}`}>
+              {score} / 100
+            </span>
           </div>
         )}
       </div>
 
-      <div className="space-y-2.5">
+      <div className="space-y-2 max-h-[260px] sm:max-h-[300px] overflow-y-auto cartoon-scroll pr-1">
         {questions.map((q) => {
           const userVal = answers[q.id];
           const isCorrect = isSubmitted && userVal === q.answer;

@@ -34,7 +34,7 @@ export const CHARACTERS_INFO = {
   },
   nur: {
     id: 'nur',
-    name: 'Ibu Nur',
+    name: 'Ns. Nur',
     role: 'Tenaga Kesehatan (Nakes) UKS',
     color: '#7C3AED', // Violet
     badgeColor: 'bg-purple-600',
@@ -100,7 +100,7 @@ export const STORYBOARD_PAGES = [
     characterState: { nur: 'talking_pointing' },
     dialogue: {
       speaker: 'nur',
-      text: 'Tepat sekali, Dito! Sebagai tenaga kesehatan, Ibu melihat ada 6 karakteristik utama bullying: dilakukan berulang, ada niat menyakiti, ketidakseimbangan kekuatan, korban sulit membela diri, bentuknya beragam, dan dampaknya sangat serius bagi fisik maupun mental.',
+      text: 'Tepat sekali, Dito! Sebagai nakes UKS, ada 6 karakteristik bullying yang wajib kita kenali: berulang, disengaja menyakiti, ada ketimpangan kuasa, korban tertekan, bentuk beragam, dan berdampak serius fisik-mental.',
     },
     bulletPoints: [
       '1. Dilakukan secara berulang-ulang (Repetitive)',
@@ -409,7 +409,7 @@ export const STORYBOARD_PAGES = [
       },
       {
         speaker: 'dito',
-        text: 'Oke, Sar! Kalau mereka neror lewat chat, aku nggak akan hapus pesannya, tapi aku screenshot dulu sebagai bukti buat dilaporin ke guru atau Ibu Nur.',
+        text: 'Oke, Sar! Kalau mereka neror lewat chat, aku nggak akan hapus pesannya, tapi aku screenshot dulu sebagai bukti buat dilaporin ke guru atau Ns. Nur.',
       },
     ],
     takeaway: 'Taktik 3L: Lawan dengan tegas secara verbal, Lari ke zona aman, dan Laporkan bersama bukti otentik.',
@@ -471,7 +471,7 @@ export const STORYBOARD_PAGES = [
     subBabTitle: 'Evaluasi & Komitmen',
     type: 'character_all_cheering',
     title: 'Waktunya Refleksi Diri!',
-    subtitle: 'Bersama Bima, Dito, Sari, dan Ibu Nur',
+    subtitle: 'Bersama Bima, Dito, Sari, dan Ns. Nur',
     characters: ['bima', 'dito', 'sari', 'nur'],
     characterState: { all: 'cheering_happy' },
     summary: 'Kita semua memiliki andil dalam menciptakan sekolah yang damai. Kejujuran pada diri sendiri adalah awal kematangan budi pekerti.',
@@ -501,17 +501,20 @@ export const STORYBOARD_PAGES = [
     subBab: 'SUB-BAB 06',
     subBabTitle: 'Evaluasi & Komitmen',
     type: 'quiz_true_false_five',
-    title: 'Evaluasi Mandiri: 5 Pernyataan Sikap',
+    title: 'Kuis Evaluasi Pemahaman Mandiri (8 Soal)',
     quizId: 'quiz_subbab_6',
     characters: ['nur'],
     characterState: { nur: 'idle_smile' },
-    bubblePrompt: 'Mari kita uji pemahaman kalian! Jawablah 5 pertanyaan Benar atau Salah di bawah ini dengan jujur untuk melihat seberapa peduli kita.',
+    bubblePrompt: 'Mari kita uji pemahaman kalian! Berilah tanda centang pada pilihan Benar atau Salah untuk 8 pernyataan di bawah ini.',
     questions: [
-      { id: 1, text: 'Bullying adalah konflik biasa yang hanya terjadi satu kali secara kebetulan.', answer: false, explanation: 'Salah. Bullying dilakukan berulang kali dan memiliki pola kesengajaan.' },
-      { id: 2, text: 'Sengaja mengucilkan teman dari pergaulan termasuk jenis Bullying Relasional.', answer: true, explanation: 'Benar. Pengucilan merusak relasi sosial korban secara sengaja.' },
-      { id: 3, text: 'Remaja usia 12-14 tahun rentan melakukan bullying karena masa pubertas awal.', answer: true, explanation: 'Benar. Fase pencarian identitas kelompok memerlukan bimbingan empati yang kuat.' },
-      { id: 4, text: 'Saksi yang melihat bullying sebaiknya diam saja agar tidak ikut jadi sasaran.', answer: false, explanation: 'Salah! Diamnya saksi justru memberi legitimasi bagi penindas untuk terus beraksi.' },
-      { id: 5, text: 'Melaporkan perundungan kepada guru atau nakes UKS adalah tindakan penyelamatan yang tepat.', answer: true, explanation: 'Benar. Melapor adalah langkah penyelamatan hak dan pemulihan madrasah.' },
+      { id: 1, text: 'Bullying adalah konflik biasa yang terjadi satu kali saja di antara teman sebaya.', answer: false, explanation: 'Salah. Bullying dilakukan secara berulang-ulang, disengaja, dan ada ketimpangan kekuatan.' },
+      { id: 2, text: 'Mengabaikan atau mengucilkan teman dari kelompok pertemanan dengan tujuan menyakiti termasuk bentuk bullying relasional.', answer: true, explanation: 'Benar. Pengucilan merusak relasi sosial dan perasaan diterima seseorang.' },
+      { id: 3, text: 'Remaja berada dalam tahap perkembangan fisik, kognitif, emosional, sosial, dan moral.', answer: true, explanation: 'Benar. Remaja mengalami perkembangan multidimensi yang membutuhkan dukungan positif.' },
+      { id: 4, text: 'Saksi sebaiknya ikut tertawa atau menyebarkan video agar tidak menjadi sasaran bullying.', answer: false, explanation: 'Salah! Menertawakan atau menyebarkan video justru mendukung pelaku dan memperberat penderitaan korban.' },
+      { id: 5, text: 'Melaporkan tindakan bullying kepada guru atau orang dewasa tepercaya merupakan langkah yang tepat.', answer: true, explanation: 'Benar. Melapor adalah langkah tepat melindungi keselamatan diri dan teman.' },
+      { id: 6, text: 'Cyberbullying dapat terjadi melalui media sosial dan aplikasi pesan instan.', answer: true, explanation: 'Benar. Perundungan siber memanfaatkan perangkat digital, internet, dan media sosial.' },
+      { id: 7, text: 'Korban bullying harus membalas pelaku dengan kekerasan agar perundungan berhenti.', answer: false, explanation: 'Salah! Membalas dengan kekerasan dapat membahayakan diri; utamakan keselamatan dan cari bantuan.' },
+      { id: 8, text: 'Setiap siswa dapat membantu pencegahan bullying dengan menghargai perbedaan dan tidak ikut mengejek.', answer: true, explanation: 'Benar. Kebiasaan saling menghargai adalah fondasi utama madrasah bebas perundungan.' },
     ],
   },
   {

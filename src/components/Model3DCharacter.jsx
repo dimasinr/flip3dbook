@@ -96,7 +96,7 @@ function loadGLTFModel(charKey) {
 }
 
 // Helper: Split long speech into natural, compact comic bubbles
-function splitIntoComicBubbles(text, maxChars = 68) {
+function splitIntoComicBubbles(text, maxChars = 56) {
   if (!text) return [];
 
   // Split by full stop, exclamation mark, question mark, or colon
@@ -332,6 +332,7 @@ export default function Model3DCharacter({
           .then((pivotTemplate) => {
             if (isDisposed) return null;
             const instance = pivotTemplate.clone(true);
+            const baseScale = pivotTemplate.scale.x || 1.0;
             const wrapper = new THREE.Group();
             wrapper.add(instance);
 
@@ -340,8 +341,15 @@ export default function Model3DCharacter({
             let rotY = 0;
 
             if (charCount === 1) {
-              posX = 0;
-              rotY = 0;
+              // When single character has dialogue (e.g. Ns. Nur explanation on Hal 4),
+              // place character on the right side so speech bubble fits comfortably on the left.
+              if (dialogues && dialogues.length > 0) {
+                posX = 0.72;
+                rotY = -0.25;
+              } else {
+                posX = 0;
+                rotY = 0;
+              }
             } else if (charCount === 2) {
               posX = idx === 0 ? -1.35 : 1.35;
               rotY = idx === 0 ? 0.32 : -0.32; // face slightly toward each other
@@ -396,6 +404,7 @@ export default function Model3DCharacter({
               wrapper,
               shadowCircle,
               auraRing,
+              baseScale,
               basePosX: posX,
               baseRotY: rotY,
               state,
@@ -424,6 +433,27 @@ export default function Model3DCharacter({
           setHasError(true);
         }
       });
+
+    // Interactive Pointer Tracking & Click Hop
+    let mouseNormX = 0;
+    let mouseNormY = 0;
+    let hopBoost = 0;
+
+    const onPointerMove = (e) => {
+      const rect = container.getBoundingClientRect();
+      if (rect.width > 0 && rect.height > 0) {
+        mouseNormX = ((e.clientX - rect.left) / rect.width) * 2 - 1;
+        mouseNormY = -(((e.clientY - rect.top) / rect.height) * 2 - 1);
+      }
+    };
+
+    const onClickCanvas = () => {
+      hopBoost = 1.0;
+      playClickSound();
+    };
+
+    container.addEventListener('pointermove', onPointerMove);
+    container.addEventListener('click', onClickCanvas);
 
     // Orbit Drag Controls
     let isDragging = false;
@@ -458,6 +488,7 @@ export default function Model3DCharacter({
       isDragging = true;
       prevMouseX = e.touches[0].clientX;
       prevMouseY = e.touches[0].clientY;
+      hopBoost = 0.8;
     };
 
     const onTouchMove = (e) => {
@@ -477,7 +508,7 @@ export default function Model3DCharacter({
     window.addEventListener('touchmove', onTouchMove, { passive: true });
     window.addEventListener('touchend', onMouseUp);
 
-    // LIVELY PROCEDURAL ANIMATION ENGINE
+    // LIVELY PROCEDURAL ANIMATION ENGINE (WITH SQUASH & STRETCH)
     let animationFrameId;
     let clock = new THREE.Clock();
 
@@ -491,6 +522,11 @@ export default function Model3DCharacter({
       camera.position.z = Math.cos(orbitAngle) * Math.cos(orbitPitch) * dist;
       camera.lookAt(0, 1.05, 0);
 
+      // Smooth decay for interactive hop
+      if (hopBoost > 0) {
+        hopBoost = Math.max(0, hopBoost - 0.038);
+      }
+
       const currentActiveSpeaker = activeSpeakerKeyRef.current;
       const hasActiveSpeaker = !!currentActiveSpeaker;
 
@@ -501,10 +537,13 @@ export default function Model3DCharacter({
 
         const isSpeaking = hasActiveSpeaker ? (currentActiveSpeaker === key) : true;
 
+        // Interactive Hop Jump
+        const hopY = hopBoost > 0 ? Math.sin(hopBoost * Math.PI) * 0.22 : 0;
+
         // Aura breathing pulse
         if (auraRing) {
           const auraScale = isSpeaking
-            ? 1 + Math.sin(localT * 4) * 0.12
+            ? 1 + Math.sin(localT * 4) * 0.12 + hopBoost * 0.25
             : 0.95 + Math.sin(localT * 2) * 0.04;
           auraRing.scale.set(auraScale, auraScale, 1);
           if (auraRing.material) {
@@ -512,15 +551,25 @@ export default function Model3DCharacter({
           }
         }
 
+        // Smooth Cursor Parallax Tracking
+        wrapper.rotation.y = THREE.MathUtils.lerp(wrapper.rotation.y, baseRotY + mouseNormX * 0.18, 0.06);
+
         // ATTENTIVE LISTENER POSTURE (when another character has the active turn)
         if (hasActiveSpeaker && !isSpeaking) {
           const listenBounce = Math.abs(Math.sin(localT * 2.2)) * 0.035;
-          instance.position.y = listenBounce;
+          instance.position.y = listenBounce + hopY;
           const turnTowardsPartner = basePosX < 0 ? 0.24 : -0.24;
-          instance.rotation.y = baseRotY + turnTowardsPartner + Math.sin(localT * 1.5) * 0.04;
-          instance.rotation.x = 0.04 + Math.sin(localT * 2.2) * 0.02; // polite subtle nodding
+          instance.rotation.y = turnTowardsPartner + Math.sin(localT * 1.5) * 0.04;
+          instance.rotation.x = 0.04 + Math.sin(localT * 2.2) * 0.02 + mouseNormY * 0.04;
           instance.rotation.z = Math.sin(localT * 1.2) * 0.02;
           wrapper.position.x = basePosX;
+
+          // Squash & Stretch with baseScale preserved
+          const bScale = node.baseScale || 1.0;
+          const stretch = Math.max(0.9, Math.min(1.15, 1.0 + (instance.position.y) * 0.4));
+          const squash = 1.0 / Math.sqrt(stretch);
+          instance.scale.set(bScale * squash, bScale * stretch, bScale * squash);
+
           if (shadowCircle) {
             shadowCircle.scale.setScalar(1 - listenBounce * 0.5);
           }
@@ -533,22 +582,22 @@ export default function Model3DCharacter({
 
         // STATE: IDLE SMILE / WELCOME
         if (state === 'idle_smile' || state === 'idle_smile_friends') {
-          const bounce = Math.abs(Math.sin(localT * 3.2)) * 0.06;
-          instance.position.y = bounce;
-          wrapper.position.x = basePosX + Math.sin(localT * 1.6) * 0.05;
-          instance.rotation.y = Math.sin(localT * 1.6) * 0.12;
-          instance.rotation.z = Math.sin(localT * 1.6) * 0.04;
-          instance.rotation.x = Math.sin(localT * 3.2) * 0.03;
+          const bounce = Math.abs(Math.sin(localT * 3.4)) * 0.065;
+          instance.position.y = bounce + hopY;
+          wrapper.position.x = basePosX + Math.sin(localT * 1.7) * 0.05;
+          instance.rotation.y = Math.sin(localT * 1.7) * 0.14;
+          instance.rotation.z = Math.sin(localT * 1.7) * 0.04;
+          instance.rotation.x = Math.sin(localT * 3.4) * 0.04 + mouseNormY * 0.06;
           if (shadowCircle) shadowCircle.scale.setScalar(1 - bounce * 0.8);
         }
 
         // STATE: TALKING CONFUSED (Bima scratching head, perplexed)
         else if (state === 'talking_confused') {
-          const bob = Math.abs(Math.sin(localT * 5)) * 0.07;
-          instance.position.y = bob;
-          instance.rotation.z = 0.14 + Math.sin(localT * 2.5) * 0.08;
-          instance.rotation.x = -0.04 + Math.sin(localT * 4) * 0.06;
-          instance.rotation.y = Math.sin(localT * 2.0) * 0.15;
+          const bob = Math.abs(Math.sin(localT * 5.2)) * 0.08;
+          instance.position.y = bob + hopY;
+          instance.rotation.z = 0.14 + Math.sin(localT * 2.5) * 0.09;
+          instance.rotation.x = -0.04 + Math.sin(localT * 4) * 0.07 + mouseNormY * 0.05;
+          instance.rotation.y = Math.sin(localT * 2.0) * 0.16;
           wrapper.position.x = basePosX + Math.sin(localT * 2) * 0.04;
         }
 
@@ -560,30 +609,30 @@ export default function Model3DCharacter({
           state === 'talking_confident' ||
           state === 'talking_reflective'
         ) {
-          const talkBounce = Math.abs(Math.sin(localT * 6.5)) * 0.065;
-          instance.position.y = talkBounce;
+          const talkBounce = Math.abs(Math.sin(localT * 6.5)) * 0.075;
+          instance.position.y = talkBounce + hopY;
           instance.position.z = 0.1 + Math.sin(localT * 3.2) * 0.06;
-          instance.rotation.x = -0.06 + Math.sin(localT * 6.5) * 0.09;
-          instance.rotation.y = Math.sin(localT * 3.0) * 0.14;
-          instance.rotation.z = Math.sin(localT * 4.5) * 0.05;
+          instance.rotation.x = -0.06 + Math.sin(localT * 6.5) * 0.09 + mouseNormY * 0.05;
+          instance.rotation.y = Math.sin(localT * 3.0) * 0.16;
+          instance.rotation.z = Math.sin(localT * 4.5) * 0.06;
           wrapper.position.x = basePosX + Math.sin(localT * 1.8) * 0.03;
         }
 
-        // STATE: TALKING POINTING / EXPLAINING BOARD (Ibu Nur teaching)
+        // STATE: TALKING POINTING / EXPLAINING BOARD (Ns. Nur teaching)
         else if (state === 'talking_pointing' || state === 'talking_explaining_board' || state === 'talking_serious') {
-          const teachBob = Math.abs(Math.sin(localT * 4.5)) * 0.05;
-          instance.position.y = teachBob;
-          instance.position.z = 0.14;
-          instance.rotation.y = -0.22 + Math.sin(localT * 3.5) * 0.12;
-          instance.rotation.x = -0.08 + Math.sin(localT * 5) * 0.06;
-          instance.rotation.z = -0.05 + Math.sin(localT * 2.5) * 0.04;
+          const teachBob = Math.abs(Math.sin(localT * 4.8)) * 0.06;
+          instance.position.y = teachBob + hopY;
+          instance.position.z = 0.14 + Math.sin(localT * 2.0) * 0.03;
+          instance.rotation.y = -0.22 + Math.sin(localT * 3.5) * 0.14;
+          instance.rotation.x = -0.08 + Math.sin(localT * 5) * 0.07 + mouseNormY * 0.05;
+          instance.rotation.z = -0.05 + Math.sin(localT * 2.5) * 0.05;
         }
 
         // STATE: CRYING WIPING TEARS (Dito emotional trembling)
         else if (state === 'crying_wiping_tears') {
           const tremble = Math.sin(localT * 32) * 0.025;
           instance.position.x = tremble;
-          instance.position.y = -0.07 + Math.sin(localT * 14) * 0.035;
+          instance.position.y = -0.07 + Math.sin(localT * 14) * 0.035 + hopY;
           instance.rotation.x = 0.36 + Math.sin(localT * 10) * 0.04;
           instance.rotation.z = Math.sin(localT * 8) * 0.03;
           wrapper.position.x = basePosX + Math.sin(localT * 4) * 0.02;
@@ -591,40 +640,52 @@ export default function Model3DCharacter({
 
         // STATE: TALKING ANGRY (Bima passionate/assertive)
         else if (state === 'talking_angry') {
-          const stamp = Math.abs(Math.sin(localT * 8.5)) * 0.07;
-          instance.position.y = stamp;
+          const stamp = Math.abs(Math.sin(localT * 8.5)) * 0.08;
+          instance.position.y = stamp + hopY;
           instance.position.z = 0.16;
-          instance.rotation.x = -0.24 + Math.sin(localT * 8.5) * 0.06;
-          instance.rotation.y = Math.sin(localT * 4.2) * 0.12;
+          instance.rotation.x = -0.24 + Math.sin(localT * 8.5) * 0.07;
+          instance.rotation.y = Math.sin(localT * 4.2) * 0.14;
           wrapper.position.x = basePosX;
         }
 
         // STATE: BRAVE STANDING (Dito brave)
         else if (state === 'brave_standing') {
-          const braveBreathe = Math.sin(localT * 2.2) * 0.03;
-          instance.position.y = braveBreathe;
+          const braveBreathe = Math.sin(localT * 2.2) * 0.04;
+          instance.position.y = braveBreathe + hopY;
           instance.position.z = 0.12;
-          instance.rotation.x = -0.15;
-          instance.rotation.y = Math.sin(localT * 1.5) * 0.08;
+          instance.rotation.x = -0.15 + mouseNormY * 0.04;
+          instance.rotation.y = Math.sin(localT * 1.5) * 0.09;
           wrapper.position.x = basePosX;
         }
 
         // STATE: CHEERING / PLEDGE
         else if (state === 'cheering' || state === 'pledge_hand_up') {
-          const hop = Math.abs(Math.sin(localT * 7.5)) * 0.12;
-          instance.position.y = hop;
-          instance.rotation.z = Math.sin(localT * 7.5) * 0.08;
-          instance.rotation.y = Math.sin(localT * 3.5) * 0.18;
-          wrapper.position.x = basePosX + Math.sin(localT * 3.5) * 0.05;
+          const hop = Math.abs(Math.sin(localT * 7.5)) * 0.14;
+          instance.position.y = hop + hopY;
+          instance.rotation.z = Math.sin(localT * 7.5) * 0.09;
+          instance.rotation.y = Math.sin(localT * 3.5) * 0.2;
+          wrapper.position.x = basePosX + Math.sin(localT * 3.5) * 0.06;
         }
 
         // FALLBACK: GENERAL ACTIVE TALKING
         else {
-          const defBounce = Math.abs(Math.sin(localT * 5.0)) * 0.05;
-          instance.position.y = defBounce;
-          instance.rotation.x = Math.sin(localT * 5.0) * 0.05;
-          instance.rotation.y = Math.sin(localT * 2.0) * 0.1;
+          const defBounce = Math.abs(Math.sin(localT * 5.0)) * 0.06;
+          instance.position.y = defBounce + hopY;
+          instance.rotation.x = Math.sin(localT * 5.0) * 0.06 + mouseNormY * 0.04;
+          instance.rotation.y = Math.sin(localT * 2.0) * 0.12;
         }
+
+        // Ns. Nur Specific Warmth Modifier
+        if (key === 'nur') {
+          instance.rotation.z += Math.sin(localT * 2.0) * 0.03;
+          instance.rotation.x += Math.sin(localT * 2.5) * 0.02;
+        }
+
+        // CARTOON SQUASH & STRETCH (Preserves base model height & width proportions)
+        const bScale = node.baseScale || 1.0;
+        const stretchFactor = Math.max(0.88, Math.min(1.18, 1.0 + (instance.position.y) * 0.42));
+        const squashFactor = 1.0 / Math.sqrt(stretchFactor);
+        instance.scale.set(bScale * squashFactor, bScale * stretchFactor, bScale * squashFactor);
       });
 
       renderer.render(scene, camera);
@@ -647,6 +708,8 @@ export default function Model3DCharacter({
       isDisposed = true;
       cancelAnimationFrame(animationFrameId);
       window.removeEventListener('resize', handleResize);
+      container.removeEventListener('pointermove', onPointerMove);
+      container.removeEventListener('click', onClickCanvas);
       container.removeEventListener('mousedown', onMouseDown);
       window.removeEventListener('mousemove', onMouseMove);
       window.removeEventListener('mouseup', onMouseUp);
@@ -809,66 +872,75 @@ export default function Model3DCharacter({
       {/* 1. MODE BERGANTIAN (One Speaker Turn at a Time)           */}
       {/* ======================================================== */}
       {viewMode === 'turn' && currentStep && !isLoading && (
-        <div className="relative z-10 p-2 sm:p-3 pointer-events-none flex flex-col w-full">
-          <div
-            className={`flex flex-col gap-1 max-w-[88%] sm:max-w-[78%] md:max-w-[68%] ${
-              currentStep.isLeft ? 'self-start items-start' : 'self-end items-end'
-            }`}
-          >
-            {/* Speaker Name Tag */}
-            <div
-              className={`flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[9px] font-black uppercase text-white shadow-md border border-slate-900 ${charInfo?.badgeColor}`}
-            >
-              <span>{charInfo?.name}</span>
-              <Volume2 size={11} className="opacity-80" />
-            </div>
-
-            {/* Comic Speech Bubble */}
-            <div
-              onClick={handleNext}
-              className={`comic-bubble-pop pointer-events-auto relative p-2.5 sm:p-3 rounded-2xl bg-white/95 backdrop-blur-md border-3 border-slate-900 shadow-[3px_3px_0px_0px_rgba(15,23,42,1)] text-slate-900 transition-transform duration-200 hover:scale-[1.02] active:scale-95 cursor-pointer max-w-full ${
-                currentStep.isLeft ? 'text-left' : 'text-right'
-              }`}
-            >
-              {/* Part indicator if split */}
-              {currentStep.totalForSpeaker > 1 && (
+        <div className="relative z-10 p-2 sm:p-2.5 pointer-events-none flex flex-col w-full">
+          {(() => {
+            const isSingleSpeaker = activeCharKeys.length === 1;
+            return (
+              <div
+                className={`flex flex-col gap-1 ${
+                  isSingleSpeaker
+                    ? 'self-start items-start max-w-[58%] sm:max-w-[50%] md:max-w-[46%]'
+                    : `max-w-[88%] sm:max-w-[78%] md:max-w-[68%] ${
+                        currentStep.isLeft ? 'self-start items-start' : 'self-end items-end'
+                      }`
+                }`}
+              >
+                {/* Speaker Name Tag */}
                 <div
-                  className={`flex items-center gap-1 mb-1 text-[9px] font-black text-slate-500 ${
-                    currentStep.isLeft ? 'justify-start' : 'justify-end'
+                  className={`flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[9px] font-black uppercase text-white shadow-md border border-slate-900 ${charInfo?.badgeColor}`}
+                >
+                  <span>{charInfo?.name}</span>
+                  <Volume2 size={11} className="opacity-80" />
+                </div>
+
+                {/* Comic Speech Bubble */}
+                <div
+                  onClick={handleNext}
+                  className={`comic-bubble-pop pointer-events-auto relative p-2 sm:p-2.5 rounded-2xl bg-white/95 backdrop-blur-md border-3 border-slate-900 shadow-[3px_3px_0px_0px_rgba(15,23,42,1)] text-slate-900 transition-transform duration-200 hover:scale-[1.02] active:scale-95 cursor-pointer max-w-full ${
+                    isSingleSpeaker || currentStep.isLeft ? 'text-left' : 'text-right'
                   }`}
                 >
-                  <span className="bg-slate-100 border border-slate-300 px-1.5 py-0.5 rounded-md">
-                    Bagian {currentStep.bubbleIndex + 1}/{currentStep.totalForSpeaker}
-                  </span>
-                  <span className="text-slate-400 font-bold">
-                    {stepIndex < flattenedSteps.length - 1 ? '• Klik untuk lanjut ⏩' : '• Selesai (Klik ulang 🔄)'}
-                  </span>
-                </div>
-              )}
+                  {/* Part indicator if split */}
+                  {currentStep.totalForSpeaker > 1 && (
+                    <div
+                      className={`flex items-center gap-1 mb-1 text-[9px] font-black text-slate-500 ${
+                        isSingleSpeaker || currentStep.isLeft ? 'justify-start' : 'justify-end'
+                      }`}
+                    >
+                      <span className="bg-slate-100 border border-slate-300 px-1.5 py-0.5 rounded-md">
+                        Bagian {currentStep.bubbleIndex + 1}/{currentStep.totalForSpeaker}
+                      </span>
+                      <span className="text-slate-400 font-bold">
+                        {stepIndex < flattenedSteps.length - 1 ? '• Lanjut ⏩' : '• Selesai 🔄'}
+                      </span>
+                    </div>
+                  )}
 
-              {/* Bubble Text */}
-              <p className="text-xs sm:text-sm font-black leading-snug">
-                "{currentStep.text}"
-              </p>
+                  {/* Bubble Text */}
+                  <p className={`${isSingleSpeaker ? 'text-[11px] sm:text-xs' : 'text-xs sm:text-sm'} font-black leading-snug`}>
+                    "{currentStep.text}"
+                  </p>
 
-              {/* Auto-play Timer Progress Line */}
-              {isAutoPlaying && flattenedSteps.length > 1 && (
-                <div className="w-full bg-slate-200 h-1 rounded-full mt-2 overflow-hidden">
+                  {/* Auto-play Timer Progress Line */}
+                  {isAutoPlaying && flattenedSteps.length > 1 && (
+                    <div className="w-full bg-slate-200 h-1 rounded-full mt-2 overflow-hidden">
+                      <div
+                        className="h-full bg-amber-500 rounded-full transition-all duration-75"
+                        style={{ width: `${timerProgress}%` }}
+                      />
+                    </div>
+                  )}
+
+                  {/* Comic Bubble Pointer Tail */}
                   <div
-                    className="h-full bg-amber-500 rounded-full transition-all duration-75"
-                    style={{ width: `${timerProgress}%` }}
+                    className={`absolute -bottom-2 w-3.5 h-3.5 bg-white border-r-3 border-b-3 border-slate-900 transform rotate-45 ${
+                      isSingleSpeaker ? 'right-4' : (currentStep.isLeft ? 'left-6' : 'right-6')
+                    }`}
                   />
                 </div>
-              )}
-
-              {/* Comic Bubble Pointer Tail */}
-              <div
-                className={`absolute -bottom-2 w-3.5 h-3.5 bg-white border-r-3 border-b-3 border-slate-900 transform rotate-45 ${
-                  currentStep.isLeft ? 'left-6' : 'right-6'
-                }`}
-              />
-            </div>
-          </div>
+              </div>
+            );
+          })()}
         </div>
       )}
 
@@ -876,20 +948,25 @@ export default function Model3DCharacter({
       {/* 2. MODE LIHAT SEMUA (Tampilkan Semua Balon Sekaligus)     */}
       {/* ======================================================== */}
       {viewMode === 'all' && dialogues && dialogues.length > 0 && !isLoading && (
-        <div className="relative z-10 p-2 sm:p-3 pointer-events-none flex flex-col gap-2 w-full">
+        <div className="relative z-10 p-2 sm:p-2.5 pointer-events-none flex flex-col gap-2 w-full">
           {dialogues.map((d, dIdx) => {
             const cInfo = CHARACTERS_INFO[d.speaker] || {
               name: d.speaker,
               badgeColor: 'bg-slate-800',
             };
+            const isSingleSpeaker = activeCharKeys.length === 1;
             const isLeft = dIdx === 0;
-            const bubbles = splitIntoComicBubbles(d.text, 68);
+            const bubbles = splitIntoComicBubbles(d.text, isSingleSpeaker ? 48 : 68);
 
             return (
               <div
                 key={dIdx}
-                className={`flex flex-col gap-1.5 max-w-[85%] sm:max-w-[75%] md:max-w-[65%] ${
-                  isLeft ? 'self-start items-start' : 'self-end items-end'
+                className={`flex flex-col gap-1.5 ${
+                  isSingleSpeaker
+                    ? 'self-start items-start max-w-[58%] sm:max-w-[50%] md:max-w-[46%]'
+                    : `max-w-[85%] sm:max-w-[75%] md:max-w-[65%] ${
+                        isLeft ? 'self-start items-start' : 'self-end items-end'
+                      }`
                 }`}
               >
                 <div
@@ -899,7 +976,7 @@ export default function Model3DCharacter({
                   <Volume2 size={11} className="opacity-80" />
                 </div>
 
-                <div className={`flex flex-col gap-1.5 ${isLeft ? 'items-start' : 'items-end'}`}>
+                <div className={`flex flex-col gap-1.5 ${isSingleSpeaker || isLeft ? 'items-start' : 'items-end'}`}>
                   {bubbles.map((sentence, sIdx) => {
                     const isLastBubble = sIdx === bubbles.length - 1;
                     return (
@@ -910,13 +987,13 @@ export default function Model3DCharacter({
                           sIdx > 0 ? (isLeft ? 'ml-2' : 'mr-2') : ''
                         }`}
                       >
-                        <p className="text-[11px] sm:text-xs font-black leading-snug">
+                        <p className={`${isSingleSpeaker ? 'text-[10px] sm:text-[11px]' : 'text-[11px] sm:text-xs'} font-black leading-snug`}>
                           "{sentence}"
                         </p>
                         {isLastBubble && (
                           <div
                             className={`absolute -bottom-2 w-3 h-3 bg-white border-r-2 border-b-2 border-slate-900 transform rotate-45 ${
-                              isLeft ? 'left-4' : 'right-4'
+                              isSingleSpeaker ? 'right-4' : (isLeft ? 'left-4' : 'right-4')
                             }`}
                           />
                         )}

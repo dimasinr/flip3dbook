@@ -245,10 +245,13 @@ export default function Cartoon3DBook({
         {/* LEFT PAGE (Open Spread Left) */}
         {/* ======================================================== */}
         <div
-          className={`relative flex-1 bg-[#FFFDF9] rounded-2xl sm:rounded-3xl md:rounded-none md:rounded-l-[32px] border-2 sm:border-[3px] md:border-y-[3px] md:border-l-[3px] md:border-r border-slate-800/80 cartoon-paper-smooth md:page-arch-left flex flex-col overflow-hidden z-10 transition-all ${
+          className={`relative flex-1 bg-[#FAF7EE] rounded-2xl sm:rounded-3xl md:rounded-none md:rounded-l-[32px] border-2 sm:border-[3px] md:border-y-[3px] md:border-l-[3px] md:border-r border-slate-800/80 school-theme-page md:page-arch-left flex flex-col overflow-hidden z-10 transition-all ${
             mobilePageSide === 'right' ? 'hidden md:flex' : 'flex'
           }`}
         >
+          {/* Subtle School Doodle Watermark */}
+          <div className="absolute inset-0 school-doodle-watermark pointer-events-none z-0" />
+
           {/* Subtle Page Thickness Gradients */}
           <div className="absolute left-0 top-0 bottom-0 w-3 bg-gradient-to-r from-amber-300/30 via-amber-200/20 to-transparent pointer-events-none z-20" />
           
@@ -321,10 +324,13 @@ export default function Cartoon3DBook({
         {/* RIGHT PAGE (Open Spread Right) */}
         {/* ======================================================== */}
         <div
-          className={`relative flex-1 bg-[#FFFDF9] rounded-2xl sm:rounded-3xl md:rounded-none md:rounded-r-[32px] border-2 sm:border-[3px] md:border-y-[3px] md:border-r-[3px] md:border-l border-slate-800/80 cartoon-paper-smooth md:page-arch-right flex flex-col overflow-hidden z-10 transition-all ${
+          className={`relative flex-1 bg-[#FAF7EE] rounded-2xl sm:rounded-3xl md:rounded-none md:rounded-r-[32px] border-2 sm:border-[3px] md:border-y-[3px] md:border-r-[3px] md:border-l border-slate-800/80 school-theme-page md:page-arch-right flex flex-col overflow-hidden z-10 transition-all ${
             mobilePageSide === 'left' ? 'hidden md:flex' : 'flex'
           }`}
         >
+          {/* Subtle School Doodle Watermark */}
+          <div className="absolute inset-0 school-doodle-watermark pointer-events-none z-0" />
+
           {/* Natural Soft Spine Shadow */}
           <div className="hidden md:block absolute left-0 top-0 bottom-0 w-16 spine-crease-right pointer-events-none z-20" />
           
@@ -332,12 +338,12 @@ export default function Cartoon3DBook({
           <div className="absolute right-0 top-0 bottom-0 w-3 bg-gradient-to-l from-amber-300/30 via-amber-200/20 to-transparent pointer-events-none z-20" />
 
           {/* Right Page Top Header */}
-          <div className="px-4 sm:px-6 pt-2.5 sm:pt-3.5 pb-1 flex items-center justify-between text-xs font-black text-slate-400 border-b border-amber-200/50 shrink-0">
+          <div className="px-4 sm:px-6 pt-2.5 sm:pt-3.5 pb-1 flex items-center justify-between text-xs font-black text-slate-400 border-b border-amber-200/50 shrink-0 relative z-10">
             <span className="bg-sky-100 text-sky-900 px-2 sm:px-3 py-0.5 rounded-full text-[9px] sm:text-[10px] font-black border border-sky-300/80 shadow-xs shrink-0">
               {isCoverSpread ? 'DAFTAR ISI' : `HALAMAN ${rightPageNum}`}
             </span>
-            <span className="text-[10px] sm:text-[11px] text-slate-600 font-extrabold truncate ml-2">
-              MTs SA Riyadul Bayan
+            <span className="text-[10px] sm:text-[11px] text-[#1D4E89] font-extrabold truncate ml-2">
+              STIKes Widya Dharma Husada
             </span>
           </div>
 

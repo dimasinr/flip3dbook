@@ -83,6 +83,30 @@
   background-size: 20px 20px, 100% 100%;
 }
 
+/* Authentic School Classroom Theme Background for Book Pages */
+.school-theme-page {
+  background-color: #FAF7EE;
+  background-image: 
+    /* Subtle warm classroom morning light from window */
+    radial-gradient(circle at 90% 10%, rgba(254, 240, 138, 0.32) 0%, transparent 45%),
+    /* Soft classroom hallway cool tone */
+    radial-gradient(circle at 10% 90%, rgba(224, 231, 255, 0.38) 0%, transparent 50%),
+    /* Subtle school notebook grid lines */
+    linear-gradient(rgba(29, 78, 137, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(29, 78, 137, 0.03) 1px, transparent 1px),
+    /* Soft parchment base */
+    linear-gradient(to bottom, #FFFFFF 0%, #FAF8F2 50%, #F5EFE1 100%);
+  background-size: 100% 100%, 100% 100%, 28px 28px, 28px 28px, 100% 100%;
+  position: relative;
+}
+
+/* Subtle School Doodle Watermark Layer */
+.school-doodle-watermark {
+  background-image: url("data:image/svg+xml,%3Csvg width='160' height='160' viewBox='0 0 160 160' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%231D4E89' fill-opacity='0.038' fill-rule='evenodd'%3E%3Cpath d='M20 25c6-3 14-3 20 0v20c-6-3-14-3-20 0zm20 0c6-3 14-3 20 0v20c-6-3-14-3-20 0z'/%3E%3Cpath d='M115 20l15 15-20 20-15-15z'/%3E%3Cpath d='M95 125l45-15 4 12-45 15z'/%3E%3Crect x='25' y='105' width='22' height='26' rx='6'/%3E%3Cpolygon points='130,75 145,82 130,89 115,82'/%3E%3Ccircle cx='75' cy='75' r='5'/%3E%3Cpath d='M75 60v5m-15 10h5m20 0h5m-15 15v5' stroke='%231D4E89' stroke-width='1.5' stroke-opacity='0.038' fill='none'/%3E%3C/g%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 140px 140px;
+}
+
 /* Deep Soft Spine Shadows */
 .spine-crease-left {
   background: linear-gradient(to left, 

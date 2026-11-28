@@ -48,12 +48,14 @@ export default function App() {
         <StoryboardPageRenderer
           pageData={leftData}
           onNextPage={() => goToSpread(idx + 1)}
+          onNavigatePage={goToPage}
         />
       ),
       right: (
         <StoryboardPageRenderer
           pageData={rightData}
           onNextPage={() => goToSpread(idx + 1)}
+          onNavigatePage={goToPage}
         />
       ),
     };
