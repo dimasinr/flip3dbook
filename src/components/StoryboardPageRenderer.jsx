@@ -22,9 +22,53 @@ import {
   Info,
   School,
   Award,
+  Lock,
 } from 'lucide-react';
 import { playClickSound } from '../sound';
 import stikesLogo from '../assets/stikes.png';
+import bgRuangKelas from '../assets/background/ruang_kelas.webp';
+import bgLorongKelas from '../assets/background/lorong_kelas.webp';
+import bgKantinSekolah from '../assets/background/kantin_sekolah.webp';
+import bgLapanganSekolah from '../assets/background/lapangan_sekolah.webp';
+import bgKamarMandi from '../assets/background/kamar_mandi_sekolah.webp';
+
+// Context-matched background mapping for each page (1..30)
+const PAGE_BACKGROUND_MAP = {
+  1: bgRuangKelas,
+  2: bgRuangKelas,
+  3: bgLorongKelas,
+  4: bgRuangKelas,
+  5: bgKantinSekolah,
+  6: bgLorongKelas,
+  7: bgLapanganSekolah,
+  8: bgKantinSekolah,
+  9: bgKamarMandi,
+  10: bgLapanganSekolah,
+  11: bgLorongKelas,
+  12: bgKantinSekolah,
+  13: bgLorongKelas,
+  14: bgRuangKelas,
+  15: bgLapanganSekolah,
+  16: bgKantinSekolah,
+  17: bgLapanganSekolah,
+  18: bgKantinSekolah,
+  19: bgRuangKelas,
+  20: bgKamarMandi,
+  21: bgLorongKelas,
+  22: bgLapanganSekolah,
+  23: bgKamarMandi,
+  24: bgLorongKelas,
+  25: bgKamarMandi,
+  26: bgRuangKelas,
+  27: bgLapanganSekolah,
+  28: bgKantinSekolah,
+  29: bgRuangKelas,
+  30: bgRuangKelas,
+};
+
+function getPageBackground(pageNumber) {
+  return PAGE_BACKGROUND_MAP[pageNumber] || bgRuangKelas;
+}
 
 // Icon Map
 const ICON_MAP = {
@@ -132,14 +176,14 @@ export function StoryboardCoverLeft({ onStart }) {
 // -------------------------------------------------------------
 // Cover Right: Menu 6 Sub-Bab & Jump Navigation
 // -------------------------------------------------------------
-export function StoryboardCoverRight({ onSelectPage }) {
+export function StoryboardCoverRight({ onSelectPage, completedQuizzes = {} }) {
   const SUB_BABS = [
-    { num: '01', title: 'Mengenal Bullying', page: 1, desc: 'Definisi, Candaan vs Bullying, 6 Karakteristik, Kuis Usia', color: 'border-blue-400 bg-blue-50/70', badge: 'Hal 1 - 5' },
-    { num: '02', title: 'Bentuk & Contoh Bullying', page: 6, desc: 'Fisik, Verbal, Relasional, Cyberbullying, Kuis Mencocokkan', color: 'border-amber-400 bg-amber-50/70', badge: 'Hal 6 - 10' },
-    { num: '03', title: 'Pelaku, Korban & Dampak', page: 11, desc: 'Dito Menangis, Luka Fisik & Mental, Kuis Faktor Internal/Eksternal', color: 'border-rose-400 bg-rose-50/70', badge: 'Hal 11 - 15' },
-    { num: '04', title: 'Upaya Pencegahan Bullying', page: 16, desc: 'Peran Siswa, Ruang UKS & Madrasah Inklusif, Kuis Pencegahan', color: 'border-emerald-400 bg-emerald-50/70', badge: 'Hal 16 - 20' },
-    { num: '05', title: 'Menghadapi & Melaporkan', page: 21, desc: 'Dito Berani, Simpan Bukti Chat, Alur Lapor UKS/BK, Kuis Kasus Toilet', color: 'border-cyan-400 bg-cyan-50/70', badge: 'Hal 21 - 25' },
-    { num: '06', title: 'Evaluasi & Komitmen Ikrar', page: 26, desc: 'Refleksi Diri, 8 Soal Benar/Salah, Ikrar Duta Anti-Bullying', color: 'border-purple-400 bg-purple-50/70', badge: 'Hal 26 - 30' },
+    { num: '01', title: 'Mengenal Bullying', page: 1, reqQuiz: null, desc: 'Definisi, Candaan vs Bullying, 6 Karakteristik, Kuis Usia', color: 'border-blue-400 bg-blue-50/70', badge: 'Hal 1 - 5' },
+    { num: '02', title: 'Bentuk & Contoh Bullying', page: 6, reqQuiz: 5, desc: 'Fisik, Verbal, Relasional, Cyberbullying, Kuis Mencocokkan', color: 'border-amber-400 bg-amber-50/70', badge: 'Hal 6 - 10' },
+    { num: '03', title: 'Pelaku, Korban & Dampak', page: 11, reqQuiz: 10, desc: 'Dito Menangis, Luka Fisik & Mental, Kuis Faktor Internal/Eksternal', color: 'border-rose-400 bg-rose-50/70', badge: 'Hal 11 - 15' },
+    { num: '04', title: 'Upaya Pencegahan Bullying', page: 16, reqQuiz: 15, desc: 'Peran Siswa, Ruang UKS & Madrasah Inklusif, Kuis Pencegahan', color: 'border-emerald-400 bg-emerald-50/70', badge: 'Hal 16 - 20' },
+    { num: '05', title: 'Menghadapi & Melaporkan', page: 21, reqQuiz: 20, desc: 'Dito Berani, Simpan Bukti Chat, Alur Lapor UKS/BK, Kuis Kasus Toilet', color: 'border-cyan-400 bg-cyan-50/70', badge: 'Hal 21 - 25' },
+    { num: '06', title: 'Evaluasi & Komitmen Ikrar', page: 26, reqQuiz: 25, desc: 'Refleksi Diri, 8 Soal Benar/Salah, Ikrar Duta Anti-Bullying', color: 'border-purple-400 bg-purple-50/70', badge: 'Hal 26 - 30' },
   ];
 
   return (
@@ -161,30 +205,47 @@ export function StoryboardCoverRight({ onSelectPage }) {
 
       {/* Sub-Bab Cards Grid */}
       <div className="grid grid-cols-1 gap-2 my-2 overflow-y-auto cartoon-scroll flex-1 pr-1">
-        {SUB_BABS.map((sb) => (
-          <button
-            key={sb.num}
-            onClick={() => { playClickSound(); onSelectPage(sb.page); }}
-            className={`w-full text-left p-2.5 rounded-xl border-2 border-slate-800 transition flex items-center justify-between gap-2 shadow-[2px_2px_0px_0px_rgba(15,23,42,1)] hover:translate-x-1 active:translate-y-0.5 ${sb.color}`}
-          >
-            <div className="overflow-hidden">
-              <div className="flex items-center gap-1.5 mb-0.5">
-                <span className="text-[9px] font-black bg-slate-900 text-white px-1.5 py-0.5 rounded-md">
-                  BAB {sb.num}
-                </span>
-                <span className="text-xs font-black text-slate-900 truncate">
-                  {sb.title}
-                </span>
+        {SUB_BABS.map((sb) => {
+          const isLocked = sb.reqQuiz ? !completedQuizzes[sb.reqQuiz] : false;
+          return (
+            <button
+              key={sb.num}
+              onClick={() => {
+                if (!isLocked) playClickSound();
+                onSelectPage(sb.page);
+              }}
+              className={`w-full text-left p-2.5 rounded-xl border-2 border-slate-800 transition flex items-center justify-between gap-2 shadow-[2px_2px_0px_0px_rgba(15,23,42,1)] ${
+                isLocked
+                  ? 'bg-slate-100/90 opacity-75 cursor-not-allowed'
+                  : `${sb.color} hover:translate-x-1 active:translate-y-0.5`
+              }`}
+            >
+              <div className="overflow-hidden">
+                <div className="flex items-center gap-1.5 mb-0.5">
+                  <span
+                    className={`text-[9px] font-black px-1.5 py-0.5 rounded-md ${
+                      isLocked ? 'bg-slate-500 text-white' : 'bg-slate-900 text-white'
+                    }`}
+                  >
+                    BAB {sb.num}
+                  </span>
+                  <span className="text-xs font-black text-slate-900 truncate">
+                    {sb.title}
+                  </span>
+                </div>
+                <p className="text-[10px] text-slate-600 font-semibold line-clamp-1">
+                  {isLocked
+                    ? `🔒 Selesaikan kuis Halaman ${sb.reqQuiz} untuk membuka bab ini`
+                    : sb.desc}
+                </p>
               </div>
-              <p className="text-[10px] text-slate-600 font-semibold line-clamp-1">
-                {sb.desc}
-              </p>
-            </div>
-            <span className="text-[10px] font-black bg-white/90 px-2 py-1 rounded-lg border border-slate-800 shrink-0 shadow-sm">
-              {sb.badge}
-            </span>
-          </button>
-        ))}
+              <span className="text-[10px] font-black bg-white/90 px-2 py-1 rounded-lg border border-slate-800 shrink-0 shadow-sm flex items-center gap-1">
+                {isLocked && <Lock size={10} className="text-rose-600" />}
+                <span>{sb.badge}</span>
+              </span>
+            </button>
+          );
+        })}
       </div>
 
       {/* Footer Info */}
@@ -199,8 +260,19 @@ export function StoryboardCoverRight({ onSelectPage }) {
 // -------------------------------------------------------------
 // Storyboard Page Renderer Component
 // -------------------------------------------------------------
-export default function StoryboardPageRenderer({ pageData, onNextPage, onNavigatePage }) {
-  const [feedbackModal, setFeedbackModal] = useState({ isOpen: false, retryCallback: null });
+export default function StoryboardPageRenderer({
+  pageData,
+  onNextPage,
+  onNavigatePage,
+  onQuizSubmitted,
+  completedQuizzes = {},
+}) {
+  const [feedbackModal, setFeedbackModal] = useState({
+    isOpen: false,
+    isSuccess: false,
+    score: 0,
+    retryCallback: null,
+  });
 
   if (!pageData) {
     return (
@@ -230,19 +302,33 @@ export default function StoryboardPageRenderer({ pageData, onNextPage, onNavigat
 
   const currentRange = getSubBabRange(pageNumber);
 
-  const handleQuizFail = (res) => {
+  const handleQuizComplete = (res) => {
+    onQuizSubmitted?.(pageNumber);
     setFeedbackModal({
       isOpen: true,
+      isSuccess: Boolean(res?.success),
+      score: res?.score ?? 0,
       retryCallback: res?.resetCallback || null,
     });
   };
 
+  const pageBackground = getPageBackground(pageNumber);
+
   return (
     <div className="flex flex-col h-full school-theme-page text-slate-800 rounded-2xl p-3 sm:p-5 md:p-6 shadow-sm border-2 border-amber-200/60 overflow-y-auto cartoon-scroll select-none justify-between space-y-3 relative">
-      {/* Subtle School Doodle Watermark */}
-      <div className="absolute inset-0 school-doodle-watermark pointer-events-none z-0" />
+      {/* Thematic School Background Image (Lightly Blurred, Clear) */}
+      <div className="absolute inset-0 overflow-hidden rounded-2xl pointer-events-none z-0">
+        <img
+          src={pageBackground}
+          alt=""
+          aria-hidden="true"
+          className="w-full h-full object-cover blur-[1px] sm:blur-[1.5px] scale-105 opacity-95"
+        />
+        <div className="absolute inset-0 bg-[#FAF7EE]/35" />
+      </div>
+
       {/* Page Header with STIKes Logo */}
-      <div className="pb-2 border-b border-slate-200/80 flex items-center justify-between gap-2 relative z-10">
+      <div className="pb-2 border-b border-slate-200/80 flex items-center justify-between gap-2 relative z-10 bg-white/80 backdrop-blur-[2px] -mx-1 px-2 py-1 rounded-xl">
         <div className="flex items-center gap-1.5 overflow-hidden">
           <span className="text-[10px] font-extrabold uppercase tracking-wider text-blue-900 bg-blue-100 px-2.5 py-0.5 rounded-full truncate">
             {subBab}: {subBabTitle}
@@ -254,11 +340,14 @@ export default function StoryboardPageRenderer({ pageData, onNextPage, onNavigat
             <img src={stikesLogo} alt="STIKes Logo" className="h-4 sm:h-5 w-auto object-contain" />
             <span className="text-[9px] font-black text-[#1D4E89] hidden sm:inline">STIKes WDH</span>
           </div>
-          <span className="text-[10px] font-bold text-slate-400">
+          <span className="text-[10px] font-bold text-slate-500">
             HAL {pageNumber}/30
           </span>
         </div>
       </div>
+
+      {/* Main Content Layer above blurred background */}
+      <div className="flex-1 flex flex-col justify-between relative z-10">
 
       {/* ----------------------------------------------------------- */}
       {/* 1. Sub-Bab Cover Page (Hal 1, 6, 11, 16, 21, 26) */}
@@ -296,9 +385,9 @@ export default function StoryboardPageRenderer({ pageData, onNextPage, onNavigat
       )}
 
       {/* ----------------------------------------------------------- */}
-      {/* 2. Character Center Showcase (Hal 2, 7, 22) */}
+      {/* 2. Character Center / Two Standing Showcase (Hal 2, 7, 12, 17, 22) */}
       {/* ----------------------------------------------------------- */}
-      {type === 'character_center' && (
+      {(type === 'character_center' || type === 'character_two_standing') && (
         <div className="flex-1 flex flex-col justify-between space-y-3">
           <div className="text-center space-y-0.5">
             <h2 className="text-base sm:text-xl font-black text-slate-900">{title}</h2>
@@ -309,7 +398,7 @@ export default function StoryboardPageRenderer({ pageData, onNextPage, onNavigat
             <Model3DCharacter
               characters={characters}
               characterState={characterState}
-              cameraDistance={5.2}
+              cameraDistance={type === 'character_two_standing' ? 5.8 : 5.2}
               heightClass="h-full min-h-[220px]"
             />
           </div>
@@ -453,9 +542,7 @@ export default function StoryboardPageRenderer({ pageData, onNextPage, onNavigat
             options={pageData.options}
             correctAnswer={pageData.correctAnswer}
             explanation={pageData.explanation}
-            onQuizResult={(res) => {
-              if (!res.success) handleQuizFail(res);
-            }}
+            onQuizResult={handleQuizComplete}
           />
         </div>
       )}
@@ -470,9 +557,7 @@ export default function StoryboardPageRenderer({ pageData, onNextPage, onNavigat
             instruction={pageData.instruction}
             pairs={pageData.pairs}
             categories={pageData.categories}
-            onQuizResult={(res) => {
-              if (!res.success) handleQuizFail(res);
-            }}
+            onQuizResult={handleQuizComplete}
           />
         </div>
       )}
@@ -486,9 +571,7 @@ export default function StoryboardPageRenderer({ pageData, onNextPage, onNavigat
             title={pageData.title}
             instruction={pageData.instruction}
             items={pageData.items}
-            onQuizResult={(res) => {
-              if (!res.success) handleQuizFail(res);
-            }}
+            onQuizResult={handleQuizComplete}
           />
         </div>
       )}
@@ -505,9 +588,7 @@ export default function StoryboardPageRenderer({ pageData, onNextPage, onNavigat
             options={pageData.options}
             correctAnswer={pageData.correctAnswer}
             explanation={pageData.explanation}
-            onQuizResult={(res) => {
-              if (!res.success) handleQuizFail(res);
-            }}
+            onQuizResult={handleQuizComplete}
           />
         </div>
       )}
@@ -531,9 +612,7 @@ export default function StoryboardPageRenderer({ pageData, onNextPage, onNavigat
             <QuizTrueFalseFive
               title={pageData.title}
               questions={pageData.questions}
-              onQuizResult={(res) => {
-                if (!res.success) handleQuizFail(res);
-              }}
+              onQuizResult={handleQuizComplete}
             />
           </div>
         </div>
@@ -544,35 +623,64 @@ export default function StoryboardPageRenderer({ pageData, onNextPage, onNavigat
       {/* ----------------------------------------------------------- */}
       {type === 'pledge_ceremony' && (
         <div className="flex-1 flex flex-col justify-center my-auto">
-          <PledgeCeremony
-            title={pageData.title}
-            subtitle={pageData.subtitle}
-            pledges={pageData.pledges}
-            buttonText={pageData.pledgeButtonText}
-          />
+          {!completedQuizzes[29] ? (
+            <div className="bg-white/95 rounded-2xl p-5 sm:p-6 border-3 border-slate-900 shadow-[4px_4px_0px_0px_rgba(15,23,42,1)] text-center space-y-3">
+              <div className="w-14 h-14 mx-auto rounded-2xl bg-amber-100 border-2 border-amber-400 flex items-center justify-center text-amber-700">
+                <Lock size={28} />
+              </div>
+              <h3 className="text-base sm:text-lg font-black text-slate-900">
+                Tahap Akhir Masih Terkunci
+              </h3>
+              <p className="text-xs sm:text-sm font-semibold text-slate-600 leading-relaxed max-w-sm mx-auto">
+                Selesaikan dan kirim <b>Evaluasi Mandiri (8 Soal) di Halaman 29</b> terlebih dahulu untuk membuka Ikrar Duta Anti-Bullying!
+              </p>
+              <button
+                onClick={() => {
+                  playClickSound();
+                  onNavigatePage?.(29);
+                }}
+                className="px-5 py-2.5 bg-purple-600 hover:bg-purple-500 text-white font-black text-xs rounded-xl border-2 border-slate-900 shadow-[2px_2px_0px_0px_rgba(15,23,42,1)] transition active:scale-95"
+              >
+                Kerjakan Evaluasi Halaman 29
+              </button>
+            </div>
+          ) : (
+            <PledgeCeremony
+              title={pageData.title}
+              subtitle={pageData.subtitle}
+              pledges={pageData.pledges}
+              buttonText={pageData.pledgeButtonText}
+            />
+          )}
         </div>
       )}
+      </div>
 
       {/* =========================================================== */}
-      {/* POP-UP FEEDBACK MODAL DENGAN 3D NS. NUR (nur_nurse.glb)     */}
+      {/* POP-UP FEEDBACK MODAL DENGAN GIF JAWABAN BENAR / SALAH       */}
       {/* =========================================================== */}
       {feedbackModal.isOpen && (
         <QuizFeedbackModal
+          isSuccess={feedbackModal.isSuccess}
+          score={feedbackModal.score}
           subBabInfo={currentRange}
           onReview={() => {
             const range = currentRange;
-            setFeedbackModal({ isOpen: false, retryCallback: null });
+            setFeedbackModal({ isOpen: false, isSuccess: false, score: 0, retryCallback: null });
             onNavigatePage?.(range.startPage);
           }}
           onNext={() => {
             const range = currentRange;
-            setFeedbackModal({ isOpen: false, retryCallback: null });
+            setFeedbackModal({ isOpen: false, isSuccess: false, score: 0, retryCallback: null });
             onNavigatePage?.(range.nextPage);
           }}
           onRetry={() => {
             const cb = feedbackModal.retryCallback;
-            setFeedbackModal({ isOpen: false, retryCallback: null });
+            setFeedbackModal({ isOpen: false, isSuccess: false, score: 0, retryCallback: null });
             cb?.();
+          }}
+          onClose={() => {
+            setFeedbackModal((prev) => ({ ...prev, isOpen: false }));
           }}
         />
       )}

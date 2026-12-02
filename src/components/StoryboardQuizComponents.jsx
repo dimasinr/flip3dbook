@@ -33,7 +33,9 @@ export function QuizMultipleChoice({
     if (key === correctAnswer) {
       playSuccessSound();
       confetti({ particleCount: 50, spread: 60 });
-      onQuizResult?.({ success: true, score: 100, resetCallback: handleReset });
+      setTimeout(() => {
+        onQuizResult?.({ success: true, score: 100, resetCallback: handleReset });
+      }, 750);
     } else {
       playErrorSound();
       setTimeout(() => {
@@ -167,7 +169,9 @@ export function QuizMatching({ title, instruction, pairs, categories, onQuizResu
     if (allCorrect) {
       playSuccessSound();
       confetti({ particleCount: 60, spread: 70 });
-      onQuizResult?.({ success: true, score: 100, resetCallback: handleReset });
+      setTimeout(() => {
+        onQuizResult?.({ success: true, score: 100, resetCallback: handleReset });
+      }, 750);
     } else {
       playErrorSound();
       setTimeout(() => {
@@ -317,7 +321,9 @@ export function QuizCategorize({ title, instruction, items, onQuizResult }) {
     if (allRight) {
       playSuccessSound();
       confetti({ particleCount: 60, spread: 70 });
-      onQuizResult?.({ success: true, score: 100, resetCallback: handleReset });
+      setTimeout(() => {
+        onQuizResult?.({ success: true, score: 100, resetCallback: handleReset });
+      }, 750);
     } else {
       playErrorSound();
       setTimeout(() => {
@@ -455,9 +461,11 @@ export function QuizTrueFalseFive({ title, questions, bubblePrompt, onQuizResult
     if (calculated >= 80) {
       playFanfareSound();
       confetti({ particleCount: 80, spread: 80 });
-      onQuizResult?.({ success: true, score: calculated, resetCallback: handleReset });
+      setTimeout(() => {
+        onQuizResult?.({ success: true, score: calculated, resetCallback: handleReset });
+      }, 850);
     } else {
-      playSuccessSound();
+      playErrorSound();
       setTimeout(() => {
         onQuizResult?.({ success: false, score: calculated, resetCallback: handleReset });
       }, 850);

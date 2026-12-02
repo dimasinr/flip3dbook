@@ -1,11 +1,14 @@
 import React, { useState, useRef, useEffect } from 'react';
 import { playPageFlipSound, playClickSound } from '../sound';
-import { ChevronLeft, ChevronRight, BookOpen, Home, List } from 'lucide-react';
+import { ChevronLeft, ChevronRight, BookOpen, Home, Lock } from 'lucide-react';
 
 export default function Cartoon3DBook({
   spreadIndex,
   totalSpreads,
   onSpreadChange,
+  canTurnNext = true,
+  onBlockedNext,
+  isMobileAdvanceBlocked,
   leftContent,
   rightContent,
   nextLeftContent,
@@ -25,6 +28,10 @@ export default function Cartoon3DBook({
   // Turn to Next Spread on desktop
   const turnNext = () => {
     if (spreadIndex >= totalSpreads - 1 || isFlipping) return;
+    if (!canTurnNext) {
+      onBlockedNext?.();
+      return;
+    }
     playPageFlipSound();
     setFlipDir('next');
     setIsFlipping(true);
@@ -53,6 +60,9 @@ export default function Cartoon3DBook({
   // Mobile Single-Page Forward Step
   const mobileNext = () => {
     if (isFlipping) return;
+    if (isMobileAdvanceBlocked?.(mobilePageSide)) {
+      return;
+    }
     if (mobilePageSide === 'left') {
       playClickSound();
       setMobilePageSide('right');
@@ -96,7 +106,7 @@ export default function Cartoon3DBook({
     };
     window.addEventListener('keydown', handleKey);
     return () => window.removeEventListener('keydown', handleKey);
-  }, [spreadIndex, isFlipping, totalSpreads, mobilePageSide]);
+  }, [spreadIndex, isFlipping, totalSpreads, mobilePageSide, canTurnNext]);
 
   // Touch Swipe Handlers (Responsive on mobile and tablets)
   const handleTouchStart = (e) => {
@@ -380,10 +390,15 @@ export default function Cartoon3DBook({
             <button
               onClick={turnNext}
               disabled={isFlipping}
-              className="hidden md:flex absolute bottom-3 right-3 z-30 px-3.5 py-1.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-black text-xs shadow-md border-2 border-slate-900 transition items-center gap-1 hover:scale-105 active:scale-95"
-              title="Buka Halaman Berikutnya"
+              className={`hidden md:flex absolute bottom-3 right-3 z-30 px-3.5 py-1.5 rounded-xl font-black text-xs shadow-md border-2 border-slate-900 transition items-center gap-1 hover:scale-105 active:scale-95 ${
+                !canTurnNext
+                  ? 'bg-slate-300 hover:bg-slate-400 text-slate-800'
+                  : 'bg-blue-600 hover:bg-blue-500 text-white'
+              }`}
+              title={!canTurnNext ? 'Selesaikan kuis terlebih dahulu untuk lanjut' : 'Buka Halaman Berikutnya'}
             >
-              <span>{isCoverSpread ? 'Mulai Hal 1' : 'Selanjutnya'}</span>
+              {!canTurnNext && <Lock size={13} className="text-rose-600" />}
+              <span>{isCoverSpread ? 'Mulai Hal 1' : !canTurnNext ? 'Kuis Terkunci' : 'Selanjutnya'}</span>
               <ChevronRight size={16} />
             </button>
           )}
