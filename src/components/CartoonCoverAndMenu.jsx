@@ -23,7 +23,7 @@ export function CartoonCoverLeft({ onStart }) {
           <Sparkles size={12} className="shrink-0" />
           <span>E-MODUL KARTUN 3D</span>
         </span>
-        <span className="text-[10px] sm:text-[11px] font-bold text-slate-500 truncate">MTs SA Riyadul Bayan</span>
+        <span className="text-[10px] sm:text-[11px] font-bold text-slate-500 truncate">Institut Widya Dharma Husada</span>
       </div>
 
       {/* Center Cartoon Mascot & Big Chunky Title */}

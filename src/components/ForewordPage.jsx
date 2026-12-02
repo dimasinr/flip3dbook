@@ -32,7 +32,7 @@ export default function ForewordPage({ onNavigateToTOC }) {
         </p>
 
         <p>
-          Puji syukur senantiasa kita panjatkan ke hadirat Allah SWT atas rahmat dan karunia-Nya sehingga <b>E-Modul Interaktif "Stop Bullying, Start Caring"</b> ini dapat hadir sebagai media pembelajaran modern bagi seluruh keluarga besar <b>MTs SA Riyadul Bayan (YAPIRA)</b>.
+          Puji syukur senantiasa kita panjatkan ke hadirat Allah SWT atas rahmat dan karunia-Nya sehingga <b>E-Modul Interaktif "Stop Bullying, Start Caring"</b> ini dapat hadir sebagai media pembelajaran modern bagi seluruh keluarga besar <b>Institut Widya Dharma Husada</b>.
         </p>
 
         <p>
@@ -54,7 +54,7 @@ export default function ForewordPage({ onNavigateToTOC }) {
 
         <div className="pt-2 text-right">
           <p className="font-bold text-slate-900">Tim Pengembang E-Modul Edukasi</p>
-          <p className="text-xs text-slate-500">MTs SA Riyadul Bayan (YAPIRA)</p>
+          <p className="text-xs text-slate-500">Institut Widya Dharma Husada</p>
         </div>
       </div>
 

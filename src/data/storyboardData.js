@@ -460,7 +460,7 @@ export const STORYBOARD_PAGES = [
     subBabTitle: 'Evaluasi & Komitmen',
     type: 'subbab_cover',
     title: 'SUB-BAB 06: Evaluasi dan Komitmen Stop Bullying',
-    subtitle: 'Refleksi Hati dan Ikrar Nyata Siswa MTs SA Riyadul Bayan',
+    subtitle: 'Refleksi Hati dan Ikrar Nyata Siswa Institut Widya Dharma Husada',
     description: 'Saatnya merenungi perbuatan kita dan menyatakan tekad bersama untuk madrasah yang penuh kasih sayang.',
     icon: 'HeartHandshake',
     themeColor: 'purple',
@@ -523,7 +523,7 @@ export const STORYBOARD_PAGES = [
     subBabTitle: 'Evaluasi & Komitmen',
     type: 'pledge_ceremony',
     title: 'IKRAR KOMITMEN SISWA MADRASAH',
-    subtitle: 'MTs SA Riyadul Bayan (YAPIRA)',
+    subtitle: 'Institut Widya Dharma Husada',
     pledges: [
       '1. Menghargai keberagaman dan perbedaan seluruh teman madrasah.',
       '2. Menolak keras segala bentuk bullying fisik, verbal, relasional, maupun siber.',

@@ -353,7 +353,7 @@ export default function Cartoon3DBook({
               {isCoverSpread ? 'DAFTAR ISI' : `HALAMAN ${rightPageNum}`}
             </span>
             <span className="text-[10px] sm:text-[11px] text-[#1D4E89] font-extrabold truncate ml-2">
-              STIKes Widya Dharma Husada
+              Institut Widya Dharma Husada
             </span>
           </div>
 

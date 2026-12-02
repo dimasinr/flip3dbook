@@ -42,7 +42,7 @@ export function IntroPage({ onNext }) {
               <School size={15} /> Visi Madrasah Ramah Anak
             </span>
             <p className="text-[11px] text-blue-950">
-              Mewujudkan lingkungan belajar MTs SA Riyadul Bayan yang aman, inklusif, dan bebas kekerasan.
+              Mewujudkan lingkungan belajar Institut Widya Dharma Husada yang aman, inklusif, dan bebas kekerasan.
             </p>
           </div>
 
@@ -544,7 +544,7 @@ export function MateriBab7({ onNext }) {
       <div className="space-y-2.5 text-xs sm:text-sm text-slate-700 leading-relaxed flex-1">
         <div className="bg-white p-3 rounded-xl border border-slate-200 shadow-sm space-y-1.5">
           <h4 className="font-bold text-xs text-blue-900 flex items-center gap-1.5">
-            <PhoneCall size={15} /> Saluran Pengaduan Resmi MTs SA Riyadul Bayan:
+            <PhoneCall size={15} /> Saluran Pengaduan Resmi Institut Widya Dharma Husada:
           </h4>
           <ul className="space-y-1 text-[11px] text-slate-700">
             <li><b>1. Guru BK:</b> Ruang Konseling Ramah Siswa.</li>

@@ -117,15 +117,12 @@ export function StoryboardCoverLeft({ onStart }) {
         <div className="flex items-center gap-2">
           <img
             src={stikesLogo}
-            alt="STIKes Widya Dharma Husada"
+            alt="Institut Widya Dharma Husada"
             className="h-7 sm:h-8 w-auto object-contain drop-shadow-sm"
           />
           <div className="text-right leading-tight">
             <span className="text-[10px] sm:text-xs font-black text-[#1D4E89] block">
-              STIKes Widya Dharma Husada
-            </span>
-            <span className="text-[9px] font-bold text-slate-500">
-              MTs SA Riyadul Bayan
+              Institut Widya Dharma Husada
             </span>
           </div>
         </div>
@@ -198,7 +195,7 @@ export function StoryboardCoverRight({ onSelectPage, completedQuizzes = {} }) {
           </h2>
         </div>
         <div className="flex items-center gap-1.5">
-          <img src={stikesLogo} alt="STIKes Logo" className="h-6 w-auto object-contain" />
+          <img src={stikesLogo} alt="Institut Widya Dharma Husada Logo" className="h-6 w-auto object-contain" />
           <span className="text-[10px] sm:text-[11px] font-bold text-slate-500">Pilih Sub-Bab</span>
         </div>
       </div>
@@ -251,7 +248,7 @@ export function StoryboardCoverRight({ onSelectPage, completedQuizzes = {} }) {
       {/* Footer Info */}
       <div className="pt-2 border-t border-slate-200 text-center text-[10px] font-bold text-slate-500 flex items-center justify-center gap-1">
         <School size={12} className="text-[#1D4E89]" />
-        <span>Edukasi Pencegahan Bullying • STIKes Widya Dharma Husada</span>
+        <span>Edukasi Pencegahan Bullying • Institut Widya Dharma Husada</span>
       </div>
     </div>
   );
@@ -337,8 +334,8 @@ export default function StoryboardPageRenderer({
 
         <div className="flex items-center gap-2 shrink-0">
           <div className="flex items-center gap-1">
-            <img src={stikesLogo} alt="STIKes Logo" className="h-4 sm:h-5 w-auto object-contain" />
-            <span className="text-[9px] font-black text-[#1D4E89] hidden sm:inline">STIKes WDH</span>
+            <img src={stikesLogo} alt="Institut Widya Dharma Husada Logo" className="h-4 sm:h-5 w-auto object-contain" />
+            <span className="text-[9px] font-black text-[#1D4E89] hidden sm:inline">Institut Widya Dharma Husada</span>
           </div>
           <span className="text-[10px] font-bold text-slate-500">
             HAL {pageNumber}/30

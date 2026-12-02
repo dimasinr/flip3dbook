@@ -24,7 +24,7 @@ export default function CoverPage({ onStartReading }) {
       <div className="text-center relative z-10 pt-2 space-y-1">
         <div className="inline-flex items-center gap-1.5 px-3 py-1 bg-white/10 backdrop-blur-md rounded-full text-[11px] font-bold text-sky-300 border border-white/10 uppercase tracking-widest">
           <Shield size={13} className="text-amber-400" />
-          <span>MTs SA RIYADUL BAYAN (YAPIRA)</span>
+          <span>INSTITUT WIDYA DHARMA HUSADA</span>
         </div>
         <p className="text-[10px] text-slate-400 tracking-wider">E-MODUL PEMBELAJARAN INTERAKTIF 3D</p>
       </div>

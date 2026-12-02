@@ -100,7 +100,7 @@ export const POSTTEST_QUESTIONS = [
   },
   {
     id: 9,
-    question: "Salah satu slogan utama dalam program pencegahan bullying di MTs SA Riyadul Bayan adalah...",
+    question: "Salah satu slogan utama dalam program pencegahan bullying di Institut Widya Dharma Husada adalah...",
     options: [
       { key: 'A', text: 'Biar Kalah yang Penting Populer' },
       { key: 'B', text: 'Stop Bullying, Start Caring: Kenali • Cegah • Peduli' },

@@ -62,7 +62,7 @@ export default function ReflectionView({ onSavePledge }) {
         {/* Name Input */}
         <div className="bg-white p-3 sm:p-4 rounded-xl border border-slate-200 shadow-sm">
           <label className="text-[11px] sm:text-xs font-black text-blue-900 block mb-1">
-            Nama Lengkap Siswa MTs SA Riyadul Bayan:
+            Nama Lengkap Siswa Institut Widya Dharma Husada:
           </label>
           <input
             type="text"

@@ -29,7 +29,7 @@ export const REFLECTION_PROMPTS = [
   {
     id: 'r5',
     label: "Refleksi 5: Aksi Nyata (Ikrar)",
-    question: "Apa satu tindakan nyata yang berkomitmen saya lakukan hari ini untuk membuat kelas MTs SA Riyadul Bayan lebih aman dan nyaman bagi semua?",
+    question: "Apa satu tindakan nyata yang berkomitmen saya lakukan hari ini untuk membuat kelas Institut Widya Dharma Husada lebih aman dan nyaman bagi semua?",
     placeholder: "Ikrar komitmen diri saya untuk kelas yang peduli..."
   }
 ];

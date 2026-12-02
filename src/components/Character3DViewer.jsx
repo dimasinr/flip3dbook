@@ -8,12 +8,12 @@ export const SCENES_DATA = [
   {
     id: 'karakter',
     title: 'Model 3D Karakter Siswa (360°)',
-    subtitle: 'Karakter Resmi: Siswa MTs SA Riyadul Bayan',
+    subtitle: 'Karakter Resmi: Siswa Institut Widya Dharma Husada',
     description: 'Model 3D resmi siswa sekolah (school_boy.glb). Putar dan periksa detail karakter siswa secara 360° yang merepresentasikan generasi peduli anti-bullying.',
     moral: '🌟 Siswa yang berkarakter, berakhlak mulia, dan berani menolak segala bentuk perundungan di madrasah.',
     badge: 'Karakter Utama',
     badgeColor: 'bg-sky-500',
-    speechBully: 'Siswa MTs SA Riyadul Bayan',
+    speechBully: 'Siswa Institut Widya Dharma Husada',
     speechVictim: 'Saya siap menjadi agen perubahan anti-bullying!',
   },
   {

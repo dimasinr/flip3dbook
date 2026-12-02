@@ -1,6 +1,6 @@
 # PANDUAN DESAIN & VISUAL E-MODUL (REVISI MINOR)
 
-* **Identitas Institusi (Pojok Kanan Atas):** STIKes Widya Dharma Husada *(termasuk logo resmi STIKes Widya Dharma Husada Tangerang)*
+* **Identitas Institusi (Pojok Kanan Atas):** Institut Widya Dharma Husada *(termasuk logo resmi Institut Widya Dharma Husada Tangerang)*
 * **Palet Warna Utama (Mengikuti Logo):** 
   * Biru Tua / Navy (`#1D4E89`) untuk judul utama, header, dan aksen garis.
   * Kuning Cerah (`#FFDE00`) untuk sorotan (highlight), kotak pesan penting, dan elemen dekoratif.
@@ -15,7 +15,7 @@
 *Materi edukasi pencegahan bullying pada remaja*  
 > *"Belajar menghargai perbedaan dimulai dari diri sendiri."*
 
-**Institusi:** STIKes Widya Dharma Husada
+**Institusi:** Institut Widya Dharma Husada
 
 ---
 
@@ -218,7 +218,7 @@ Edukasi kesehatan merupakan upaya menyampaikan informasi agar seseorang memperol
 
 Penyuluhan dapat dilakukan dengan cara yang melibatkan siswa secara aktif, bukan hanya melalui penjelasan satu arah. Diskusi kelompok, studi kasus, simulasi, dan *role-playing* dapat memberi kesempatan kepada siswa untuk mencoba menentukan tindakan yang tepat. Misalnya, siswa diminta membahas apa yang sebaiknya dilakukan ketika melihat seorang teman diejek atau dikucilkan. Kegiatan seperti ini dapat membantu menumbuhkan empati dan keberanian saksi untuk melapor.
 
-Media edukasi juga berperan dalam membantu penyampaian pesan. Media yang menarik dapat meningkatkan minat, mempermudah pemahaman, dan membantu siswa mengingat informasi. Salah satu media yang dikembangkan dalam program ini adalah e-modul **"Stop Bullying, Start Caring"** berbasis 3D Pageflip oleh tim **STIKes Widya Dharma Husada**.
+Media edukasi juga berperan dalam membantu penyampaian pesan. Media yang menarik dapat meningkatkan minat, mempermudah pemahaman, dan membantu siswa mengingat informasi. Salah satu media yang dikembangkan dalam program ini adalah e-modul **"Stop Bullying, Start Caring"** berbasis 3D Pageflip oleh tim **Institut Widya Dharma Husada**.
 
 E-modul merupakan bahan ajar elektronik yang disusun secara sistematis dan dapat digunakan untuk belajar mandiri. Materi dapat disajikan melalui teks, gambar, ilustrasi, serta fitur pendukung sesuai kemampuan platform. Dengan format digital, siswa dapat mengakses materi melalui perangkat elektronik dan mempelajarinya kembali sesuai kebutuhan.
 

@@ -635,7 +635,7 @@ export function PledgeCeremony({ title, subtitle, pledges, buttonText }) {
         <div className="p-3 bg-white rounded-xl border-2 border-amber-400 text-center">
           <span className="text-[10px] text-slate-500 uppercase font-bold block">Duta Peduli Terdaftar:</span>
           <span className="text-lg font-black text-blue-900 font-serif">
-            {studentName || 'Siswa Berintegritas MTs SA Riyadul Bayan'}
+            {studentName || 'Siswa Berintegritas Institut Widya Dharma Husada'}
           </span>
         </div>
       )}

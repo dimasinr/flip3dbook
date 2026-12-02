@@ -1,5 +1,5 @@
 // Data silabus dan materi edukasi Stop Bullying, Start Caring
-// Mengacu pada PRD & Dokumen E-Modul MTs SA Riyadul Bayan (YAPIRA)
+// Mengacu pada PRD & Dokumen E-Modul Institut Widya Dharma Husada
 
 export const CHAPTERS = [
   { id: 'cover', title: 'Cover Buku', pageIndex: 0, category: 'intro' },

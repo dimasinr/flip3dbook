@@ -42,7 +42,7 @@ export default function CertificateModal({ studentName, preScore, postScore, onC
             {/* Institution Badge */}
             <div className="flex items-center justify-center gap-1.5 text-[10px] sm:text-xs font-black tracking-widest text-blue-900 uppercase">
               <ShieldCheck className="text-emerald-600" size={16} />
-              <span>MTs SA RIYADUL BAYAN (YAPIRA)</span>
+              <span>INSTITUT WIDYA DHARMA HUSADA</span>
             </div>
 
             <h1 className="text-lg sm:text-2xl md:text-3xl font-black text-blue-950 uppercase tracking-tight leading-snug">

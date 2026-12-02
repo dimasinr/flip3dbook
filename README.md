@@ -1,5 +1,5 @@
 # E-Modul Interaktif: Stop Bullying, Start Caring
-### MTs SA Riyadul Bayan (YAPIRA)
+### Institut Widya Dharma Husada
 **Kenali • Cegah • Peduli**
 
 Aplikasi Web E-Modul Edukasi Pencegahan Bullying berbasis **Interactive 3D Flipbook**, **Simulasi Karakter 3D (Three.js)**, dan **Interactive Mini Games**.

@@ -117,7 +117,7 @@ export default function ScoreSummaryView({ onRestartLearning, onNavigateToCover 
             <span>Sertifikat Kelulusan Siap Diterbitkan!</span>
           </div>
           <p className="text-[11px] sm:text-xs text-slate-900 leading-snug">
-            Atas nama <b>{studentName}</b> sebagai Duta Anti-Bullying MTs SA Riyadul Bayan.
+            Atas nama <b>{studentName}</b> sebagai Duta Anti-Bullying Institut Widya Dharma Husada.
           </p>
         </div>
 

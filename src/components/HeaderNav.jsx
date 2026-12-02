@@ -42,7 +42,7 @@ export default function HeaderNav({
               STOP BULLYING
             </span>
             <span className="text-[10px] text-amber-400 font-bold block leading-none mt-0.5">
-              MTs SA Riyadul Bayan
+              Institut Widya Dharma Husada
             </span>
           </div>
         </button>

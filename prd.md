@@ -5,7 +5,7 @@
 
 **Versi:** 1.0  
 **Platform:** Web Application  
-**Target Pengguna:** Siswa MTsN SA Riyadul Bayan (YAPIRA)  
+**Target Pengguna:** Siswa Institut Widya Dharma Husada  
 **Jenis Produk:** Interactive 3D Flipbook Educational Web Application
 
 ---
@@ -42,7 +42,7 @@ Membangun media pembelajaran digital yang interaktif, menarik, dan edukatif untu
 
 ## 2.1 Primary Users
 
-**Siswa MTsN SA Riyadul Bayan (YAPIRA)**
+**Siswa Institut Widya Dharma Husada**
 
 Karakteristik pengguna:
 - Berada pada usia remaja.
